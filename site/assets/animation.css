@@ -1,0 +1,180 @@
+/* Printed box. The loose end of the bow belongs to the lid. */
+.box {
+  position: absolute;
+  aspect-ratio: 1;
+  cursor: pointer;
+  z-index: 3;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+.english .box { height: 94%; max-width: 100%; }
+.secret .box { width: min(19vw, 36vh); right: 12.5%; bottom: 6.3%; }
+.present { width: 100%; height: 100%; position: relative; perspective: 130cqw; }
+.english .present { animation: hover-gift 4.2s ease-in-out infinite }
+.present > *, .cap > *, .interior svg { position: absolute; inset: 0 }
+.carton, .lid { background: url(parcel.webp) no-repeat center / contain }
+.carton { clip-path: polygon(10% 48.8%, 50.2% 56.75%, 88.6% 48.3%, 89% 90%, 50% 100%, 9% 90%) }
+.carton::after {
+  content: ""; position: absolute; inset:0;
+  background:url(parcel.webp) no-repeat center -19cqw / 100% auto;
+  clip-path:polygon(65.4% 53.8%,80.6% 50.6%,80.6% 64%,65.4% 64%);
+}
+.cap { transform-origin: 50% 47%; transform-style: preserve-3d; z-index: 2 }
+.lid { clip-path: polygon(0 0,100% 0,100% 48.1%,78% 51%,80.2% 58%,73.1% 53.1%,68.7% 61.8%,66.6% 53.7%,50% 57.1%,0 47.8%) }
+.underside {
+  background: #663921; border: 1.2cqw solid #e8c28c; box-shadow: inset 0 0 4cqw 2cqw #351808;
+  transform-origin: center; transform: translateZ(-1px) rotateX(-79deg) rotate(45deg);
+  inset: 20.2% 22% auto; aspect-ratio:1; opacity:0;
+}
+.interior, .rays { opacity:0; pointer-events: none }
+.rays {
+  background: radial-gradient(ellipse at 50% 54%, #fffce9 0%, #ffdf97c9 12%, #febe514a 29%, transparent 58%);
+  transform-origin: 50% 54%;
+}
+:is(.present,.unpacking) .ticket {
+  display:flex; align-items:center; justify-content:center;
+  height: 42%; width: 63%; top: 53%; left:18.5%;
+  color:#58131a; background:#fff1cf;
+  box-shadow:inset 0 0 0 .65cqw #d6a957,inset 0 0 0 1.9cqw #fff1cf,inset 0 0 0 2.2cqw #ae713e,0 1cqw 3cqw #29110966;
+  font: 400 8cqw/1.1 Prata,Georgia,serif;
+  opacity:0;
+}
+.ticket::before, .ticket::after { content:""; position:absolute; width:4cqw; aspect-ratio:1; top:12%; background:#bc7e43; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%) }
+.ticket::after { top:auto; bottom:12% }
+.secret .ticket { color:#10284a; font-family:"Tenor Sans",Georgia,serif }
+.opening .box { pointer-events:none; cursor:default; z-index: 4 }
+.opening .present { animation-play-state:paused }
+.opening .parcel::after, .opening .parcel::before { opacity:0; transition:opacity .45s }
+.opening .scene > :not(.parcel),
+.secret .opening .scene { opacity:0; transform:translateY(-13px); transition:opacity .46s,transform .56s }
+.opening .school, .opening .settings { opacity:.36; transition:opacity .45s }
+.school, .settings { transition:opacity .55s }
+.settings button { transition:transform .28s ease,background .28s ease }
+.snow-switch[aria-pressed=true] { background:#ffffff0d }
+.sound[aria-pressed=true] { background:#ffffff19; transform:scale(1.05) }
+.sound[aria-pressed=true] svg { animation: ring .55s ease }
+@keyframes ring { 30% {transform:rotate(-18deg)} 65% {transform:rotate(12deg)} }
+@keyframes drift { from { translate:0 -6% } to { translate:0 6% } }
+@keyframes turn { to { rotate:360deg } }
+[data-phase=intro] .candidates img {
+  animation:drift 1.72s ease-in-out infinite alternate;
+  animation-delay:calc(-1.5s + var(--pos) * .54s);
+}
+.primary[aria-disabled=true] svg { animation:turn .56s ease-out }
+.ts-button:not([aria-disabled=true]) { transition:transform .15s ease,filter .15s ease }
+.settled .item { transition:opacity .32s }
+.settled .item:not(.chosen) { opacity:.24 !important }
+.settled .chosen b { color:#ffe4a8 }
+.settled .chosen { animation:stamp .5s ease-out }
+@keyframes stamp { 40% {scale:1.04;filter:brightness(1.3)} }
+@media (prefers-reduced-motion: reduce) {
+  [data-phase=intro] .candidates img, .english .present { animation:none }
+}
+.still :is(.stars i, .present, .candidates img) { animation-play-state:paused }
+
+/* A mobile-sized stage for the three nested gifts and their certificate. */
+.english .opening .scene > :not(.parcel) { transition:opacity .91s,transform 1.05s }
+.unpacking {
+  position:absolute; z-index:3; left:50%; top:53%; transform:translate(-50%,-50%);
+  width:min(62vw,33svh,370px); aspect-ratio:1; pointer-events:none; container-type:inline-size;
+}
+.parcel-layer { position:absolute; inset:0 }
+.english .unpacking .present { animation:none }
+.parcel-layer:nth-child(2) :is(.lid,.carton) { filter:hue-rotate(21deg) saturate(1.13) }
+.parcel-layer:nth-child(3) :is(.lid,.carton) { filter:saturate(1.28) }
+.unpacking .ticket {
+  display:flex; align-items:center; justify-content:center;
+  position:absolute; width:133%; height:64%; top:50%; left:50%;
+  font-size:14.5cqw; white-space:nowrap; opacity:1;
+}
+@media (orientation:portrait) { .unpacking { top:46% } }
+@media (orientation:landscape) { .unpacking { width:min(44vw,39svh,415px); top:55% } }
+
+/* A vertical drum. One row always passes exactly between the pointers. */
+.orbit-transition { position:fixed; z-index:2; pointer-events:none }
+.secret .orbit-transition .orbit { width:100%; height:100%; margin:0 }
+.orbit-transition .trophy { animation:none !important }
+:is([data-phase=spinning],[data-phase=tariffs]) {
+  --slot: min(13.45svh, 8.4vw, 132px);
+  --line: #c4deff;
+}
+:is([data-phase=spinning],[data-phase=tariffs]) h1 {
+  font-size: min(4.5vw,7.3svh,4.7rem); text-transform:none; line-height:1.04;
+}
+:is([data-phase=spinning],[data-phase=tariffs]) .ornament { margin-bottom:2vh }
+:is([data-phase=spinning],[data-phase=tariffs]) .ornament svg { width:min(4.2vw,5.6svh) }
+[data-phase=tariffs] .message { font-size:clamp(.88rem,1.35vw,1.2rem); margin-top:1.6svh }
+:is([data-phase=spinning],[data-phase=tariffs]) .orbit {
+  width:min(44vw, 81svh, 700px); height:calc(4.32 * var(--slot));
+  margin:2svh auto 1.4svh;
+}
+[data-phase=tariffs] .orbit { height:calc(3.96 * var(--slot)) }
+:is([data-phase=spinning],[data-phase=tariffs]) .track { display:none }
+:is([data-phase=spinning],[data-phase=tariffs]) .candidates {
+  perspective: 700px;
+  mask-image: linear-gradient(transparent,black 27%,black 73%,transparent);
+}
+.item {
+  position:absolute; left:50%; top:50%; width:100%; height: var(--slot);
+  display:flex; align-items:center; justify-content:center; gap: .65em; color:white;
+  font:600 min(8.7cqw,6.6svh)/1.1 Montserrat,sans-serif;
+  will-change:transform,opacity;
+}
+.item img, .initial { width:1.34em; height:1.34em; object-fit:contain; flex:none }
+.initial { font-size:1.1em; display:grid; place-items:center; color:#c697ff }
+.initial.giga { color:#66eab6 }
+.item b { font-weight:600 }
+[data-phase=tariffs] .item { font-size:min(6.26cqw,4.95svh); gap:.55em }
+.item strong { font-variant-numeric:tabular-nums; color:#d5e8ff; font-weight:600; margin-left:.2em }
+.pointer {
+  position:absolute; height: var(--slot); inset:auto 0;
+  display:flex; justify-content:space-between; align-items:center; color:var(--line);
+  background:linear-gradient(90deg, transparent,#94cafe18,transparent);
+  border-block:1px solid; border-image:linear-gradient(90deg,transparent,currentColor 4%,transparent 14%,transparent 86%,currentColor 96%,transparent) 1;
+  transition:background-color .45s, color .45s;
+}
+.pointer::before,.pointer::after {
+  content:""; width:4.2%; aspect-ratio:1;
+  background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%,21% 50%);
+}
+.pointer::after { transform:scaleX(-1) }
+.settled .pointer { color:#ffe4a8; background-color:#d6a33b1a }
+.secret [data-phase=final] .message { max-width:26em }
+.english [data-phase=final] .message { max-width:25em }
+:is([data-phase=selected],[data-phase=final]) .trophy { animation: unfurl .92s cubic-bezier(.16,1,.3,1) }
+@keyframes unfurl { from {opacity:0;transform:scale(.62) rotate(-35deg)} }
+@media (prefers-reduced-motion: reduce) {
+  :is([data-phase=selected],[data-phase=final]) .trophy { animation-name:appear }
+}
+@media (orientation:portrait) {
+  .secret .box { width:32vw; right:6%; bottom:7.6% }
+  :is([data-phase=spinning],[data-phase=tariffs]) { --slot:min(9.4svh,22vw,104px) }
+  :is([data-phase=spinning],[data-phase=tariffs]) h1 { font-size:min(9.4vw,5.2svh,4rem) }
+  :is([data-phase=spinning],[data-phase=tariffs]) .orbit { width: min(100%,64svh); margin:1.5svh auto .5svh }
+  :is([data-phase=spinning],[data-phase=tariffs]) .ornament svg { width:4svh }
+  [data-phase=tariffs] .message { font-size:.92rem }
+  .english [data-phase=final] .message { max-width:95% }
+}
+@media (orientation:portrait) and (min-aspect-ratio:3/5) {
+  .secret .box { width:23vw; right:10%; bottom:4vw }
+}
+@media (orientation:portrait) and (max-height:650px) {
+  .secret [data-phase=intro] .ornament { display:none }
+  .english [data-phase=intro] .parcel { height:18svh; margin-block:2.2svh }
+  .english [data-phase=final] .ornament { margin-bottom:6px }
+  .english [data-phase=final] .ornament svg { width:21px }
+  .english [data-phase=final] .message { margin-top:8px }
+  .english [data-phase=final] .actions { margin-top:12px }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  :is([data-phase=spinning],[data-phase=tariffs]) { --slot:min(14svh,7.2vw) }
+  :is([data-phase=spinning],[data-phase=tariffs]) .orbit { width: min(47vw, 88svh); margin:1.5svh auto 0 }
+  .secret [data-phase=final] .message { max-width:43vw }
+  .secret [data-phase=final] .stage { left:5.8vw }
+  .secret .box { right:10vw }
+  .secret :is([data-phase=selected],[data-phase=final]) .actions { margin-top:2.2svh }
+  [data-phase=tariffs] .message { margin-top: .6svh; font-size:.82rem }
+  .secret [data-phase=final] .orbit { height:17svh; margin-bottom:2vh }
+}

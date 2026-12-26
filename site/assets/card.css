@@ -1,0 +1,249 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color-scheme: dark;
+  --night: #030d18;
+  --ink: #f3f5fa;
+  --metal: #cddff8;
+  --button: #9e1b22;
+  --art: url(secret.webp);
+  --portrait: url(secret-tall.webp);
+  --column: 49vw;
+  --offset: 1.8vw;
+  --safe: max(0px, env(safe-area-inset-top));
+  --v: 1vh;
+  --v: 1svh;
+}
+.english {
+  --night: #270509;
+  --ink: #fff0dd;
+  --metal: #f6cc89;
+  --art: url(english.webp);
+  --portrait: url(english-tall.webp);
+  --offset: 0px;
+}
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1rem/1.5 Montserrat, sans-serif }
+button, a { color: inherit; font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer }
+button { padding: 0; background: none; border: 0 }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px }
+::selection { color: var(--night); background: var(--ink) }
+.card {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--safe) + 10 * var(--v)) 0 calc(10 * var(--v) + env(safe-area-inset-bottom));
+}
+.scenery, #snow, .stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
+.scenery { background: var(--art) no-repeat center bottom / 100% 100%; z-index: -3 }
+#snow { z-index: -2 }
+.stars i { position: absolute; width: var(--size); aspect-ratio: 1; animation: shimmer 4s ease-in-out infinite alternate; animation-delay: var(--delay) }
+.stars i::before, .stars i::after, .track::before, .track::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--metal); clip-path: polygon(50% 0,55% 43%,100% 50%,55% 56%,50% 100%,45% 56%,0 50%,45% 43%);
+}
+.stars i:nth-child(odd)::after { transform: rotate(45deg) scale(.57) }
+.school {
+  position: absolute; top: calc(var(--safe) + clamp(16px, 4.5vh, 58px)); left: calc(50% + var(--offset));
+  transform: translateX(-50%); display: flex; align-items: center; gap: .75em; white-space: nowrap;
+  font-size: clamp(.68rem, .88vw, .87rem); letter-spacing: .16em; font-weight: 600; text-transform: uppercase;
+}
+.school svg { width: 2em; height: 2em }
+.settings { position: absolute; top: calc(var(--safe) + clamp(10px, 3.2vh, 42px)); right: max(3.2vw, env(safe-area-inset-right)); z-index: 1 }
+.settings { display: flex; gap: 7px }
+.settings button {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ink); background: transparent; border: 1px solid color-mix(in srgb,var(--metal) 48%,transparent);
+}
+.settings svg { width: 21px }
+.snow-switch[aria-pressed=true] .off { display: none }
+.snow-switch[aria-pressed=false] svg { opacity: .7 }
+.snow-switch[aria-pressed=false] .off { stroke-width: 2.5 }
+@media (max-width: 370px) {
+  .school { margin-left: -10px; letter-spacing: .07em }
+  .settings { gap: 0; margin-right: -6px }
+  .settings button { border-color: transparent }
+}
+.sound[aria-pressed=false] .on, .sound[aria-pressed=true] .mute { display: none }
+.stage { width: var(--column); margin: 0 auto; position: relative; left: var(--offset); }
+.scene { display: flex; flex-direction: column; align-items: center; width: 100%; animation: enter .75s cubic-bezier(.16,1,.3,1) }
+.ornament, .year { color: var(--metal); display: flex; align-items: center; justify-content: center; gap: 1rem }
+.ornament::before, .ornament::after, .year::before, .year::after {
+  content: ""; width: clamp(52px, 6vw, 104px); height: 2px;
+  background: currentColor; clip-path: polygon(0 50%,100% 0,100% 100%);
+}
+.ornament::after, .year::after { transform: scaleX(-1) }
+.ornament { margin-bottom: clamp(12px, 2.4vh, 34px) }
+.ornament svg { width: clamp(32px, 6.3vh, 66px); height: auto; overflow: visible }
+.english .ornament svg { width: clamp(30px, 4.6vh, 50px) }
+.year { margin-top: 1.6vh; font-size: clamp(1.05rem,1.65vw,1.65rem); letter-spacing: .38em; gap: 1.1em }
+.year::after { margin-left: -.38em }
+.year::before, .year::after { width: 2.9em }
+h1 {
+  margin: 0;
+  font: 400 min(6.1vw, 10.1vh, 6rem)/.99 "Tenor Sans", Georgia, serif;
+  letter-spacing: -.024em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  outline: none;
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 22%);
+}
+.english h1 { font-family: Prata, Georgia, serif; text-transform: none; font-size: min(5.85vw, 9.5vh, 6rem); line-height: 1.15; letter-spacing: -.035em }
+.english [data-phase=final] h1 { font-size: min(5.92vw, 10.4vh, 6rem); line-height: 1.15 }
+.message {
+  margin: clamp(14px, 2.6vh, 32px) 0 0;
+  font-size: clamp(1rem, min(1.5vw, 2.65vh), 1.4rem);
+  line-height: 1.47;
+  text-wrap: balance;
+}
+.art { position: relative; display: grid; place-items: center; user-select: none }
+.parcel {
+  width: min(30vw, 41vh); height: min(31vh, 25vw); margin: 2vh auto 3vh;
+  cursor: pointer; color: var(--metal);
+}
+.parcel::before, .parcel::after {
+  content: ""; position: absolute; inset: 33% -6% 20%;
+  border: 1px solid var(--metal); border-radius: 50%;
+  transform: rotate(-15deg);
+}
+.parcel::after { inset: 28% -13% 17%; opacity: .46; border-width: 1px 0 0 1px }
+
+.actions { position: relative; display: grid; justify-items: center }
+.ts-button {
+  --edge: var(--metal);
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: .7em;
+  font-weight: 600; text-decoration: none; font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.3; min-height: clamp(54px, 7.6vh, 72px); padding: .93em 2em;
+  min-width: 15em; color: #fff9ee; border-radius: 11px;
+  transition: transform .24s ease,filter .24s ease;
+}
+.ts-button::before, .ts-button::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  --cut: 11px;
+  clip-path: polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  background: var(--edge);
+}
+.ts-button::after {
+  --cut: 10px; inset: 1px; background: linear-gradient(165deg, #c23338, var(--button) 65%, #75111b);
+}
+.english .ts-button { color: #3c0e0e; --edge: #ffdda1 }
+.english .ts-button::after { background: linear-gradient(160deg, #ffedc5, #eac082 75%, #d7a364) }
+.ts-button svg { width: 1.35em; height: 1.35em; flex: none }
+.ts-button:active { transform: scale(.965) }
+.ts-button[aria-disabled=true] { cursor: progress }
+.replay {
+  display: inline-flex; align-items: center; margin-top: 9px; min-height: 44px;
+  color: var(--ink); font-size: .9rem; text-decoration: underline; text-underline-offset: .3em;
+  text-decoration-color: color-mix(in srgb,currentColor 55%, transparent);
+}
+@media (hover:hover) {
+  .settings button:hover { border-color: var(--ink) }
+  .ts-button:not([aria-disabled=true]):hover { transform: translateY(-2px); filter: brightness(1.12) }
+  .replay:hover { text-decoration-color: currentColor }
+  .box:hover .present { filter: brightness(1.12) }
+}
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+noscript { display: block; padding: 1rem }
+@media (scripting: none) { .actions, .orbit { display:none } }
+
+/* The orbital path from the blue certificate, with its selection at the meridian. */
+.orbit {
+  width: min(35vw, 63vh, 625px); height: min(18vh, 13vw, 196px);
+  margin: 1.8vh auto 3.1vh; container-type: inline-size;
+}
+[data-phase=intro] .orbit { cursor: pointer }
+.track {
+  position: absolute; inset: 18% 0 14%; border: 1px solid #d2e3ffac; border-radius: 50%;
+  transform: rotate(-6deg); pointer-events: none;
+}
+.track::before { width: 4.7%; height: auto; aspect-ratio: 1; top: 0; left: 22%; transform: translateY(-14%) rotate(6deg) }
+.track::after { width: 5.2%; height: auto; aspect-ratio: 1; top: 100%; left: 69%; transform: translateY(-84%) rotate(6deg) }
+.candidates { width: 100%; height: 100%; position: absolute; inset: 0; overflow: clip }
+[data-phase=intro] .candidates { display: flex; align-items: center; justify-content: space-evenly }
+[data-phase=intro] .candidates img {
+  width: 13%; height: auto; transform: translateY(calc(var(--pos) * -15%)) scale(calc(1 - var(--dist)*.125));
+}
+[data-phase=intro] .pointer { display: none }
+[data-phase=selected] .orbit, .secret [data-phase=final] .orbit { order: -1; height: min(22vh,19vw); width: min(64%, 42vh); margin-bottom: 4vh }
+:is([data-phase=selected], [data-phase=final]) :is(.pointer),
+.secret :is([data-phase=selected], [data-phase=final]) .ornament { display:none }
+:is([data-phase=selected], [data-phase=final]) .track { inset: 25% 0; transform: rotate(-16deg) }
+:is([data-phase=selected], [data-phase=final]) .candidates { display: grid; place-items:center }
+.trophy { width: 40%; height: 85%; z-index: 1; filter: drop-shadow(0 3px 6px var(--night)); }
+.secret :is([data-phase=selected], [data-phase=final]) h1 { text-transform: none; font-size: min(6vw, 10vh, 6rem) }
+:is([data-phase=selected], [data-phase=final]) .actions { margin-top: clamp(22px,4vh,48px) }
+@keyframes enter { from { opacity: .08; transform: translateY(12px) } }
+@keyframes shimmer { 0% { opacity: .38; transform: scale(.76) } 85%,100% { opacity: 1; transform: scale(1.15) } }
+@keyframes hover-gift { 0%,100% { transform: translateY(-2%) rotate(-1.5deg) } 50% { transform: translateY(2.4%) rotate(1deg) } }
+@media (min-aspect-ratio: 2/1) {
+  .scenery { background-size: 100% auto; }
+  .stage { --column: 44vw }
+}
+@media (max-aspect-ratio: 7/5) and (orientation: landscape) {
+  .scenery { background-size: 100% auto; mask-image: linear-gradient(transparent,black 17%) }
+  .card { background: var(--night) }
+  .stage { --column: 54vw }
+}
+@media (orientation: portrait) {
+  .card { --offset: 0px; --column: min(92vw, 640px); padding-top: calc(var(--safe) + 9 * var(--v)); padding-bottom: calc(34 * var(--v) + env(safe-area-inset-bottom)); }
+  .scenery { background-image: var(--portrait) }
+  .school { font-size: min(clamp(.61rem, 2.55vw, .8rem), 2.8vw); top: calc(var(--safe) + 3.8 * var(--v)) }
+  .settings { top: calc(var(--safe) + 2.1 * var(--v)); right: max(4.5vw, env(safe-area-inset-right)) }
+  .ornament { margin-bottom: clamp(9px, 1.8svh, 19px); gap: 12px }
+  .ornament svg { width: clamp(27px, 4.7svh, 50px) }
+  .ornament::before, .ornament::after { width: 14vw }
+  h1 { font-size: min(12.4vw, 6.4svh, 4.6rem); line-height: 1.01 }
+  .english h1 { font-size: min(12vw, 6.4svh, 4.7rem) }
+  .english [data-phase=final] h1 { font-size: min(11.9vw, 6svh, 4.5rem) }
+  .year { margin-top: 1.4svh; font-size: clamp(1rem,4.7vw,1.5rem) }
+  .parcel { width: min(57vw, 29svh); height: 21svh; margin: 2.8svh auto 3.3svh }
+  .message { font-size: clamp(.94rem, min(4.2vw,2.1svh),1.25rem); margin-top: 1.9svh; line-height: 1.47 }
+  .orbit { width: min(100%,49svh); height: 13.9svh; margin: 1.5svh auto 2.5svh }
+  .ts-button { min-width: min(268px,78vw); max-width: 89vw; padding: .88em min(1.5em,6.6vw); min-height: clamp(50px, 6.8svh, 66px) }
+  [data-phase=tariffs] h1 { font-size: min(10vw, 6svh) }
+  [data-phase=selected] .orbit, .secret [data-phase=final] .orbit { height: 14svh; width: min(68%, 29svh); margin: 0 auto 3svh }
+  .secret :is([data-phase=selected], [data-phase=final]) h1 { font-size: min(11.5vw,6.2svh,4.3rem) }
+  :is([data-phase=selected], [data-phase=final]) .actions { margin-top: 3svh }
+  .replay { margin-top: .5svh }
+}
+@media (orientation:portrait) and (max-width:370px) {
+  .school { font-size:min(.65rem,2.95vw) }
+}
+@media (orientation:portrait) and (max-height:740px) {
+  .card { padding-top: max(60px,calc(var(--safe) + 9 * var(--v))); padding-bottom:30svh }
+  .message { line-height:1.32; margin-top:1.35svh; text-wrap:pretty }
+  .ts-button { padding-block:.7em }
+  .orbit { height:12svh; margin-bottom:2svh }
+  [data-phase=final] .actions { margin-top:2svh }
+  .replay { margin-top:0 }
+  .secret [data-phase=final] .orbit { height:12svh; margin-bottom:1.9svh }
+}
+@media (orientation: portrait) and (min-aspect-ratio: 3/5) {
+  .scenery { background: var(--art) no-repeat center bottom / 100% auto; mask-image: linear-gradient(transparent calc(100% - 39vw),black calc(100% - 36vw)) }
+  .scenery::after { content: ""; position: absolute; inset: 0 }
+  .card::before { content:""; position:absolute; inset:0; z-index:-4; background:var(--portrait) top center / 100% auto; mask-image:linear-gradient(black 58%,transparent 86%) }
+  .card { padding-bottom: 34vw }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .card { --column: 54vw; padding: 12vh 0 6vh }
+  .school { top: 3vh; font-size: .6rem }
+  .ornament { display:none }
+  .year { margin-top: 1vh }
+  .message { font-size: .91rem; margin-top: 2vh; line-height: 1.35 }
+  .orbit { margin: 1.5vh auto 2vh; height: 22vh }
+  .ts-button { min-height: 44px; padding: .65em 1em; min-width:min(14em,46vw); max-width:100%; font-size: .92rem }
+  .replay { margin: 0 }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars i { animation-name: glint }
+  .scene { animation-name: appear }
+}
+@keyframes glint { from { opacity:.55 } to { opacity:1 } }
+@keyframes appear { from { opacity:.62 } }

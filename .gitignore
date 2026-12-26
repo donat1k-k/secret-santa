@@ -1,0 +1,17 @@
+tmp/
+node_modules/
+.taste-skill/
+.impeccable/review/
+__pycache__/
+*.log
+
+# Public deployment repository. Only the website and its guide are published.
+/.impeccable/
+/DESIGN.md
+/PRODUCT.md
+/README.md
+/source/
+/output/
+/tools/
+/package*.json
+/site/assets/*.webp.json
