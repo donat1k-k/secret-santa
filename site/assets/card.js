@@ -52,7 +52,9 @@
   async function change(phase, content) {
     if (!card.classList.contains('opening')) {
       const startReel=phase==='spinning'||phase==='tariffs';
-      if (startReel) carryOrbit();
+      // The large trophy sits where the tariff subtitle will appear.
+      // Fade it with the outgoing scene, keeping only the initial orbit.
+      if (phase==='spinning') carryOrbit();
       await motion(scene,[{opacity:1},{opacity:0,transform:'translateY(-10px)'}],startReel?275:210,depart);
       art.style.visibility='';
     }
